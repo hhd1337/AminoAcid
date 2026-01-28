@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+}
+
+group = 'camp.nextstep.edu'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 엑셀(XLSX) 읽기/쓰기를 위한 Apache POI
+    implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    // (선택) JUnit 5 – 테스트 쓸 거면 유지, 안 쓰면 아래 두 줄 제거해도 됨
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+}
+
+test {
+    useJUnitPlatform()
+}
